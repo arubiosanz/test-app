@@ -103,3 +103,24 @@ How many questions?
 ```
 
 The application is an interactive CLI; it does not expose HTTP endpoints or a separate command-line argument interface.
+
+## Question Data Format
+
+`data/questions.json` has a top-level `categories` object keyed by category ID. Each category has a display `name` and a `questions` array. Every question provides a `question` string, an `options` array, a zero-based integer `answer` pointing to the correct option, and an `explanation` string. The answer index must match the selected option's position in the array.
+
+To add or edit questions, preserve this structure and ensure each `answer` index is valid. The application loads the JSON at startup and parses it directly; malformed JSON or an unreadable/missing file is caught by the top-level error handler, which prints the error and stack trace and exits with status 1.
+
+## Scripts and Testing
+
+`package.json` defines these npm scripts:
+
+| Command | Action |
+| :--- | :--- |
+| `npm start` | Runs `node index.js` and starts the quiz. |
+| `npm test` | Runs Node.js's built-in test runner with `node --test`. |
+
+There are no test files in the repository, so the test command currently has no project-specific test suite to execute. The source code also requires no build or transpilation step.
+
+## Configuration
+
+There are no environment variables or application settings to configure. Quiz content is maintained in `data/questions.json`; terminal styling is implemented internally with ANSI escape codes and has no color-library dependency.
